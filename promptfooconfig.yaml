@@ -1,0 +1,26 @@
+version: 1
+description: "Test product description prompts with GPT-4o-mini"
+
+providers:
+  - id: openai:gpt-4o-mini  # Using OpenAI's GPT-4o-mini
+
+prompts:
+  - "Write a short product description for {{product}} highlighting {{feature}}"
+
+tests:
+  - vars:
+      product: "Wireless Noise-Cancelling Headphones"
+      feature: "long battery life"
+    assert:
+      - type: contains
+        value: "Wireless Noise-Cancelling Headphones"
+      - type: contains
+        value: "long battery life"
+  - vars:
+      product: "Smart LED Desk Lamp"
+      feature: "adjustable brightness"
+    assert:
+      - type: contains
+        value: "Smart LED Desk Lamp"
+      - type: contains
+        value: "adjustable brightness"
